@@ -12,10 +12,12 @@ const {
     description,
     image = "/imgs/hero-fallback.webp",
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, "https://chavezwebsites.com");
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,21 +25,21 @@ const {
         <!-- SEO Básico -->
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={Astro.url} />
+        <link rel="canonical" href={canonicalURL} />
 
         <!-- Open Graph / Redes Sociales -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={Astro.url} />
+        <meta property="og:url" content={canonicalURL} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL(image, Astro.url)} />
+        <meta property="og:image" content={new URL(image, canonicalURL)} />
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={Astro.url} />
+        <meta property="twitter:url" content={canonicalURL} />
         <meta property="twitter:title" content={title} />
         <meta property="twitter:description" content={description} />
-        <meta property="twitter:image" content={new URL(image, Astro.url)} />
+        <meta property="twitter:image" content={new URL(image, canonicalURL)} />
 
         <!-- Favicons -->
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -61,29 +63,21 @@ const {
                 "@graph": [
                     {
                         "@type": "ProfessionalService",
-                        "@id": "https://despegatuweb.com/#agency",
-                        "name": "DespegaTuWeb",
-                        "image": "https://despegatuweb.com/logo.svg",
-                        "url": "https://despegatuweb.com",
-                        "telephone": "+51963896469",
-                        "priceRange": "PEN",
-                        "address": {
-                            "@type": "PostalAddress",
-                            "addressLocality": "Lima",
-                            "addressCountry": "PE"
-                        },
-                        "sameAs": [
-                            "https://wa.me/51963896469"
-                        ]
+                        "@id": "https://chavezwebsites.com/#agency",
+                        "name": "Chavez Websites",
+                        "image": "https://chavezwebsites.com/logo.svg",
+                        "url": "https://chavezwebsites.com",
+                        "telephone": "+18005550199",
+                        "priceRange": "USD"
                     },
                     {
                         "@type": "WebSite",
-                        "@id": "https://despegatuweb.com/#website",
-                        "url": "https://despegatuweb.com",
-                        "name": "DespegaTuWeb",
-                        "description": "Diseño y desarrollo de páginas web de carga instantánea en 48 horas.",
+                        "@id": "https://chavezwebsites.com/#website",
+                        "url": "https://chavezwebsites.com",
+                        "name": "Chavez Websites",
+                        "description": "High-converting websites for local contractors and home service businesses.",
                         "publisher": {
-                            "@id": "https://despegatuweb.com/#agency"
+                            "@id": "https://chavezwebsites.com/#agency"
                         }
                     }
                 ]
