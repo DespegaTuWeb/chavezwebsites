@@ -5,15 +5,6 @@ import Footer from "../components/Footer.astro";
 import FloatingCall from "../components/FloatingCall.astro";
 import { Picture } from "astro:assets";
 import Icon from "../components/Icon.astro";
-import imgKitchen from "../assets/portfolio-kitchen.webp";
-import imgBathroom from "../assets/portfolio-bathroom.webp";
-import imgFireplace from "../assets/portfolio-fireplace.webp";
-import imgSoftware from "../assets/portfolio-software.webp";
-import imgMockupL1 from "../assets/mockup-starter.webp";
-import imgMockupL2 from "../assets/mockup-business.webp";
-import imgHero1 from "../assets/hero-carousel-1.webp";
-import imgHero4 from "../assets/hero-carousel-2.webp";
-import imgHero5 from "../assets/portfolio-kitchen.webp";
 ---
 
 <Layout
@@ -220,37 +211,28 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                             <div
                                 class="relative w-full aspect-[4/3] overflow-hidden bg-slate-50"
                             >
-                                <Picture
-                                    src={imgHero5}
+                                <img
+                                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop"
                                     alt="Construction and contracting website screenshot."
-                                    widths={[400, 600, 800]}
-                                    width={800}
-                                    height={600}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), 600px"
+                                    width="800"
+                                    height="600"
                                     class="hero-carousel-img active"
                                     loading="eager"
                                     fetchpriority="high"
                                 />
-                                <Picture
-                                    src={imgHero1}
+                                <img
+                                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop"
                                     alt="Medical center and dentist service website screenshot."
-                                    widths={[400, 600, 800]}
-                                    width={800}
-                                    height={600}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), 600px"
+                                    width="800"
+                                    height="600"
                                     class="hero-carousel-img"
                                     loading="lazy"
                                 />
-                                <Picture
-                                    src={imgHero4}
+                                <img
+                                    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop"
                                     alt="Fitness center and local gym website screenshot."
-                                    widths={[400, 600, 800]}
-                                    width={800}
-                                    height={600}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), 600px"
+                                    width="800"
+                                    height="600"
                                     class="hero-carousel-img"
                                     loading="lazy"
                                 />
@@ -367,20 +349,17 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                             <div
                                 class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
                             >
-                                <Picture
-                                    src={imgKitchen}
+                                <img
+                                    src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=700&auto=format&fit=crop"
                                     alt="Kitchen design and remodeling website screenshot."
-                                    widths={[400, 700]}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1280px) 33vw, 400px"
-                                    width={700}
-                                    height={467}
+                                    width="700"
+                                    height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                     loading="lazy"
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = imgKitchen.src; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
+                                    @click="modalImg = 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
                                 >
                                     <span
                                         class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
@@ -402,7 +381,7 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                                 </div>
                                 <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
                                     <button
-                                        @click="modalImg = imgKitchen.src; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
+                                        @click="modalImg = 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
                                         VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
@@ -425,20 +404,17 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                             <div
                                 class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
                             >
-                                <Picture
-                                    src={imgBathroom}
+                                <img
+                                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=700&auto=format&fit=crop"
                                     alt="Luxury Countertop Installation Gallery"
-                                    widths={[400, 700]}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1280px) 33vw, 400px"
-                                    width={700}
-                                    height={467}
+                                    width="700"
+                                    height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                     loading="lazy"
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = '/assets/portfolio-bathroom.webp'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
+                                    @click="modalImg = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
                                 >
                                     <span
                                         class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
@@ -460,7 +436,7 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                                 </div>
                                 <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
                                     <button
-                                        @click="modalImg = '/assets/portfolio-bathroom.webp'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
+                                        @click="modalImg = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
                                         VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
@@ -483,20 +459,17 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                             <div
                                 class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
                             >
-                                <Picture
-                                    src={imgFireplace}
+                                <img
+                                    src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=700&auto=format&fit=crop"
                                     alt="Premium Masonry and Fireplace Showcase"
-                                    widths={[400, 700]}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1280px) 33vw, 400px"
-                                    width={700}
-                                    height={467}
+                                    width="700"
+                                    height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                     loading="lazy"
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = '/assets/portfolio-fireplace.webp'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
+                                    @click="modalImg = 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
                                 >
                                     <span
                                         class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
@@ -518,7 +491,7 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                                 </div>
                                 <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
                                     <button
-                                        @click="modalImg = '/assets/portfolio-fireplace.webp'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
+                                        @click="modalImg = 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
                                         VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
@@ -541,20 +514,17 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                             <div
                                 class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
                             >
-                                <Picture
-                                    src={imgSoftware}
+                                <img
+                                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=700&auto=format&fit=crop"
                                     alt="Contractor Workflow Software"
-                                    widths={[400, 700]}
-                                    formats={["avif", "webp"]}
-                                    sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1280px) 33vw, 400px"
-                                    width={700}
-                                    height={467}
+                                    width="700"
+                                    height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                     loading="lazy"
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = '/assets/portfolio-software.webp'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
+                                    @click="modalImg = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
                                 >
                                     <span
                                         class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
@@ -576,7 +546,7 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                                 </div>
                                 <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
                                     <button
-                                        @click="modalImg = '/assets/portfolio-software.webp'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
+                                        @click="modalImg = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
                                         VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
@@ -769,14 +739,11 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                         <div
                             class="w-full h-44 bg-slate-100 rounded-[1.8rem] mb-6 overflow-hidden relative shrink-0 border border-slate-100"
                         >
-                            <Picture
-                                src={imgMockupL1}
+                            <img
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=500&auto=format&fit=crop"
                                 alt="Premium Kitchen Remodeling website preview"
-                                widths={[300, 500]}
-                                formats={["avif", "webp"]}
-                                sizes="(max-width: 768px) calc(100vw - 48px), 280px"
-                                width={500}
-                                height={333}
+                                width="500"
+                                height="333"
                                 class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                                 loading="lazy"
                             />
@@ -875,14 +842,11 @@ import imgHero5 from "../assets/portfolio-kitchen.webp";
                         <div
                             class="w-full h-44 bg-slate-100 rounded-[1.8rem] mb-6 overflow-hidden relative shrink-0 border border-slate-100"
                         >
-                            <Picture
-                                src={imgMockupL2}
+                            <img
+                                src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=500&auto=format&fit=crop"
                                 alt="Luxury Countertop Installation website preview"
-                                widths={[300, 500]}
-                                formats={["avif", "webp"]}
-                                sizes="(max-width: 768px) calc(100vw - 48px), 280px"
-                                width={500}
-                                height={333}
+                                width="500"
+                                height="333"
                                 class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                                 loading="lazy"
                             />
