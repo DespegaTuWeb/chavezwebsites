@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import FloatingCall from "../components/FloatingCall.astro";
-import { Picture } from "astro:assets";
 import Icon from "../components/Icon.astro";
 ---
 
@@ -42,7 +41,7 @@ import Icon from "../components/Icon.astro";
                 transform: translateY(0px);
             }
             50% {
-                transform: translateY(-20px);
+                transform: translateY(-16px);
             }
             100% {
                 transform: translateY(0px);
@@ -72,10 +71,10 @@ import Icon from "../components/Icon.astro";
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.12);
+            box-shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.12);
         }
 
-        /* Hero Carousel */
+        /* Hero Carousel Image Transition */
         .hero-carousel-img {
             position: absolute;
             inset: 0;
@@ -83,32 +82,42 @@ import Icon from "../components/Icon.astro";
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition:
-                opacity 0.9s ease-in-out,
-                transform 1s ease-in-out;
-            transform: scale(1);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: scale(1.03);
         }
         .hero-carousel-img.active {
             opacity: 1;
             transform: scale(1);
         }
-        .hero-carousel-img:hover {
-            transform: scale(1);
-        }
-        .hero-bar-title {
-            transition: opacity 0.4s ease;
-        }
     </style>
 
-    <div x-data="{ showModal: false, modalImg: '', modalTitle: '', activeFilter: 'all' }">
+    <div 
+        x-data="{ 
+            showModal: false, 
+            modalImg: '', 
+            modalTitle: '', 
+            activeFilter: 'all',
+            heroIndex: 0,
+            heroSlides: [
+                { title: 'Heartland Kitchen & Bath', img: '/imgs/heartland_kitchen.webp' },
+                { title: 'Ironclad Roofing Co', img: '/imgs/ironclad_roofing.webp' },
+                { title: 'Pinnacle Design Studio', img: '/imgs/pinnacle_studio.webp' }
+            ],
+            init() {
+                setInterval(() => {
+                    this.heroIndex = (this.heroIndex + 1) % this.heroSlides.length;
+                }, 3500);
+            }
+        }"
+    >
         <Navbar />
 
         <!-- SECCIÓN 1: HERO SECTION -->
         <section
-            class="hero-mesh relative w-full pt-24 pb-4 sm:pt-24 sm:pb-8 overflow-hidden border-b border-slate-100"
+            class="hero-mesh relative w-full pt-28 pb-12 sm:pt-32 sm:pb-16 overflow-hidden border-b border-slate-100"
         >
             <main
-                class="max-w-7xl mx-auto px-6 flex flex-col items-start lg:grid lg:grid-cols-2 gap-3 lg:gap-12 lg:items-center relative z-10"
+                class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-start lg:grid lg:grid-cols-2 gap-8 lg:gap-12 lg:items-center relative z-10"
             >
                 <!-- Left: Text content -->
                 <div class="order-1 animate-in fade-in slide-in-from-left duration-1000 w-full">
@@ -123,19 +132,20 @@ import Icon from "../components/Icon.astro";
                                 class="relative inline-flex rounded-full h-2 w-2 bg-green-500"
                             ></span>
                         </span>
-                        High-Converting Websites for Local Contractors
+                        High-End Websites for Omaha Contractors
                     </div>
 
+                    <!-- Refined Powerful H1 Main Hook -->
                     <h1
                         class="text-4xl sm:text-5xl md:text-7xl font-black leading-[0.95] mb-4 sm:mb-8 text-slate-950 tracking-tight uppercase"
                     >
-                        Turn Browsers Into <span class="text-blue-600">Booked Jobs.</span>
+                        WE BUILD WEBSITES THAT <span class="text-blue-600">WIN $50K+ JOBS.</span>
                     </h1>
 
                     <p
                         class="text-lg md:text-xl text-slate-700 leading-relaxed mb-6 sm:mb-10 max-w-lg font-medium"
                     >
-                        High-end portfolio websites built for premier Omaha remodelers and design professionals. Organize your projects, showcase your work history, and close high-ticket clients faster.
+                        Custom portfolio websites built for premier Omaha remodelers and outdoor builders. Showcase your craftsmanship, outshine local competition, and close higher-ticket clients.
                     </p>
 
                     <!-- CTA Buttons -->
@@ -147,211 +157,178 @@ import Icon from "../components/Icon.astro";
                             GET A FREE ESTIMATE
                         </a>
                     </div>
-
-                    <!-- Social Proof / Testimonial -->
-                    <div class="flex items-start gap-3 px-2 py-2 mt-6 max-w-lg">
-                        <p class="text-sm leading-relaxed border-l-2 border-slate-300 pl-4">
-                            <span class="text-yellow-400 block mb-1">★★★★★</span>
-                            <span class="italic font-medium text-slate-600">"Our new portfolio immediately builds trust before we even meet clients in person."</span>
-                            <span class="font-bold text-slate-800 block mt-1">— Owner, Lavish Lifestyles, Omaha, NE.</span>
-                        </p>
-                    </div>
                 </div>
 
-                <!-- Right: Visual Block (Alpine.js Carousel) -->
-                <div
-                    class="order-2 relative animate-in fade-in slide-in-from-right duration-1000 delay-200 lg:row-span-2 w-full mb-10 lg:mb-0"
-                >
-                    <div
-                        class="glass-card p-4 rounded-[2.5rem] shadow-2xl float-anim"
-                    >
+                <!-- Right: Visual preview carousel -->
+                <div class="order-2 w-full flex justify-center items-center my-2 lg:my-0">
+                    <div class="relative w-full max-w-[500px]">
                         <div
-                            class="bg-white rounded-[1.8rem] overflow-hidden flex flex-col group border border-slate-200 shadow-2xl shadow-blue-900/10"
+                            class="relative mx-auto rounded-[2.5rem] bg-slate-900 border-[8px] border-slate-900 shadow-2xl overflow-hidden float-anim"
                         >
-                            <!-- Upper Browser Bar -->
-                            <div
-                                class="bg-white p-3 px-5 flex items-center justify-between border-b border-slate-100 relative z-20"
-                            >
-                                <div class="flex items-center gap-3">
-                                    <div class="flex gap-1.5">
-                                        <div
-                                            class="w-2.5 h-2.5 rounded-full bg-blue-600 shadow-sm shadow-blue-200"
-                                        >
-                                        </div>
-                                        <div
-                                            class="w-2.5 h-2.5 rounded-full bg-blue-200"
-                                        >
-                                        </div>
-                                    </div>
-                                    <div
-                                        id="hero-bar-title"
-                                        class="text-slate-900 font-black uppercase text-[10px] tracking-widest border-l border-slate-100 pl-3 hero-bar-title"
-                                    >
-                                        PREMIER OMAHA REMODELING
-                                    </div>
+                            <!-- Screen Top Bar -->
+                            <div class="h-9 bg-slate-950 flex items-center px-4 justify-between border-b border-slate-800/80">
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
                                 </div>
-                                <!-- Dots indicator -->
-                                <div class="flex gap-1.5" id="hero-dots">
-                                    <button
-                                        data-idx="0"
-                                        class="hero-dot w-1.5 h-1.5 rounded-full bg-blue-600 transition-all"
-                                    ></button>
-                                    <button
-                                        data-idx="1"
-                                        class="hero-dot w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"
-                                    ></button>
-                                    <button
-                                        data-idx="2"
-                                        class="hero-dot w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"
-                                    ></button>
+                                <span
+                                    class="text-[10px] text-slate-300 font-mono tracking-wider transition-opacity duration-300 truncate max-w-[200px]"
+                                    x-text="heroSlides[heroIndex].title"
+                                >Heartland Kitchen & Bath</span>
+                                <div class="flex gap-1.5 items-center">
+                                    <template x-for="(slide, idx) in heroSlides" :key="idx">
+                                        <button 
+                                            @click="heroIndex = idx"
+                                            class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                                            :class="heroIndex === idx ? 'bg-blue-500 w-4' : 'bg-slate-700 w-1.5'"
+                                            :aria-label="'Go to slide ' + (idx + 1)"
+                                        ></button>
+                                    </template>
                                 </div>
                             </div>
 
-                            <!-- Carousel Image Container -->
-                            <div
-                                class="relative w-full aspect-[4/3] overflow-hidden bg-slate-50"
-                            >
-                                <img
-                                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop"
-                                    alt="Construction and contracting website screenshot."
-                                    width="800"
-                                    height="600"
-                                    class="hero-carousel-img active"
-                                    loading="eager"
-                                    fetchpriority="high"
-                                />
-                                <img
-                                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop"
-                                    alt="Medical center and dentist service website screenshot."
-                                    width="800"
-                                    height="600"
-                                    class="hero-carousel-img"
-                                    loading="lazy"
-                                />
-                                <img
-                                    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop"
-                                    alt="Fitness center and local gym website screenshot."
-                                    width="800"
-                                    height="600"
-                                    class="hero-carousel-img"
-                                    loading="lazy"
-                                />
-                            </div>
-                        </div>
-                        <script>
-                            const images =
-                                document.querySelectorAll(".hero-carousel-img");
-                            const dots = document.querySelectorAll(".hero-dot");
-                            const titleEl =
-                                document.getElementById("hero-bar-title");
-                            const titles = [
-                                "VANGUARD CONTRACTING",
-                                "METRO DENTAL GROUP",
-                                "IRON FITNESS GYM"
-                            ];
-                            let idx = 0;
-                            const rotate = () => {
-                                images.forEach((img, i) => {
-                                    img.classList.toggle("active", i === idx);
-                                });
-                                dots.forEach((dot, i) => {
-                                    dot.classList.toggle("bg-blue-600", i === idx);
-                                    dot.classList.toggle("bg-slate-300", i !== idx);
-                                });
-                                if (titleEl) titleEl.textContent = titles[idx];
-                                idx = (idx + 1) % images.length;
-                            };
-                            // Initial state
-                            rotate();
-                            setInterval(rotate, 4000);
-                        </script>
-                    </div>
+                            <!-- Carousel Container -->
+                            <div class="relative h-[340px] sm:h-[400px] overflow-hidden bg-slate-950">
+                                <template x-for="(slide, idx) in heroSlides" :key="idx">
+                                    <img
+                                        :src="slide.img"
+                                        :alt="slide.title"
+                                        width="800"
+                                        height="533"
+                                        class="hero-carousel-img"
+                                        :class="{ 'active': heroIndex === idx }"
+                                        loading="eager"
+                                    />
+                                </template>
 
-                    <!-- Speed Rating Badge -->
-                    <div
-                        class="absolute -bottom-6 -left-6 glass-card px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-100"
-                    >
-                        <div class="p-2 bg-green-100 rounded-lg text-green-600">
-                            <Icon name="fa6-solid:check" class="text-lg" />
-                        </div>
-                        <div
-                            class="text-[10px] font-black uppercase tracking-widest text-slate-700"
-                        >
-                            99.9% Speed Score
+                                <!-- Overlay Badge -->
+                                <div class="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-slate-700/50 flex justify-between items-center text-white z-10">
+                                    <div>
+                                        <p class="text-[9px] font-black text-blue-400 uppercase tracking-widest">LIVE DEMO SITE</p>
+                                        <p class="text-xs font-bold uppercase italic text-slate-100" x-text="heroSlides[heroIndex].title"></p>
+                                    </div>
+                                    <div class="flex items-center gap-1 text-emerald-400 font-bold text-xs">
+                                        <Icon name="fa6-solid:bolt" /> 100/100
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </main>
         </section>
 
-        <!-- SECCIÓN 2: OUR WORK / PORTFOLIO (ID: "our-work") -->
+        <!-- SECCIÓN 2: OUR WORK / DEMO WEBSITES (ID: "our-work") -->
         <section
             id="our-work"
-            class="scroll-mt-20 py-10 md:py-24 px-6 bg-slate-50 border-b border-slate-200"
+            class="scroll-mt-20 sm:scroll-mt-20 md:scroll-mt-24 pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-slate-50 border-b border-slate-200"
         >
             <div class="max-w-7xl mx-auto">
                 <div
-                    class="bg-white p-8 md:p-12 rounded-[3rem] border border-slate-100 shadow-sm"
+                    class="bg-white p-6 sm:p-10 md:p-12 rounded-[2.5rem] sm:rounded-[3rem] border border-slate-200/80 shadow-sm"
                 >
-                    <div class="text-center mb-10 space-y-4">
-                        <h2
-                            class="text-4xl font-black tracking-tight uppercase italic text-slate-900"
+                    <div class="text-center mb-8 sm:mb-10 space-y-3 sm:space-y-4">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest"
                         >
-                            Built to Showcase Your Projects
+                            <Icon name="fa6-solid:laptop-code" /> Interactive Showcase
+                        </div>
+                        <h2
+                            class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase italic text-slate-900"
+                        >
+                            Our Custom Web Design Demos
                         </h2>
                         <p class="text-slate-600 font-medium max-w-2xl mx-auto text-sm md:text-base">
-                            We organize your past remodels into clean, fast-loading galleries so local homeowners can see your quality and trust your work immediately.
+                            Explore sample websites designed specifically for high-ticket home service businesses, remodelers, painters, roofers, and architectural studios.
                         </p>
                         <div class="h-1.5 w-16 bg-blue-600 mx-auto rounded-full">
                         </div>
                     </div>
 
-                    <!-- Interactive Filtering Tabs -->
-                    <div class="relative z-20 flex justify-center px-4 mb-12 w-full max-w-2xl mx-auto">
-                        <div class="bg-white/80 backdrop-blur-md p-1.5 rounded-full border border-slate-200 flex w-full gap-1 shadow-sm overflow-x-auto no-scrollbar">
+                    <!-- Redesigned High-End Interactive Segmented Filter Control -->
+                    <div class="relative z-20 max-w-4xl mx-auto mb-10 sm:mb-12">
+                        <div class="bg-slate-100/90 backdrop-blur-md p-2 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-inner grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <!-- All Demos -->
                             <button
                                 @click="activeFilter = 'all'"
-                                class="flex-1 py-2.5 px-3 rounded-full text-xs md:text-sm font-black uppercase tracking-widest transition-all flex items-center justify-center whitespace-nowrap cursor-pointer"
-                                :class="activeFilter === 'all' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
-                            >All</button>
+                                class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border"
+                                :class="activeFilter === 'all' 
+                                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30 scale-[1.02]' 
+                                    : 'bg-white text-slate-700 hover:bg-slate-200/60 border-slate-200/80'"
+                            >
+                                <Icon name="fa6-solid:layer-group" class="w-4 h-4 shrink-0" />
+                                <span>All Demos</span>
+                                <span 
+                                    class="text-[10px] px-2 py-0.5 rounded-full font-black ml-1 transition-colors"
+                                    :class="activeFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'"
+                                >6</span>
+                            </button>
+
+                            <!-- Remodeling & Interiors -->
                             <button
-                                @click="activeFilter = 'kitchens'"
-                                class="flex-1 py-2.5 px-3 rounded-full text-xs md:text-sm font-black uppercase tracking-widest transition-all flex items-center justify-center whitespace-nowrap cursor-pointer"
-                                :class="activeFilter === 'kitchens' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
-                            >Kitchens</button>
+                                @click="activeFilter = 'remodeling'"
+                                class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border"
+                                :class="activeFilter === 'remodeling' 
+                                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30 scale-[1.02]' 
+                                    : 'bg-white text-slate-700 hover:bg-slate-200/60 border-slate-200/80'"
+                            >
+                                <Icon name="fa6-solid:house-chimney" class="w-4 h-4 shrink-0" />
+                                <span class="truncate">Remodeling</span>
+                                <span 
+                                    class="text-[10px] px-2 py-0.5 rounded-full font-black ml-1 transition-colors"
+                                    :class="activeFilter === 'remodeling' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'"
+                                >2</span>
+                            </button>
+
+                            <!-- Outdoor & Landscaping -->
                             <button
-                                @click="activeFilter = 'bathrooms'"
-                                class="flex-1 py-2.5 px-3 rounded-full text-xs md:text-sm font-black uppercase tracking-widest transition-all flex items-center justify-center whitespace-nowrap cursor-pointer"
-                                :class="activeFilter === 'bathrooms' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
-                            >Bathrooms & Countertops</button>
+                                @click="activeFilter = 'landscaping'"
+                                class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border"
+                                :class="activeFilter === 'landscaping' 
+                                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30 scale-[1.02]' 
+                                    : 'bg-white text-slate-700 hover:bg-slate-200/60 border-slate-200/80'"
+                            >
+                                <Icon name="fa6-solid:tree" class="w-4 h-4 shrink-0" />
+                                <span class="truncate">Outdoor</span>
+                                <span 
+                                    class="text-[10px] px-2 py-0.5 rounded-full font-black ml-1 transition-colors"
+                                    :class="activeFilter === 'landscaping' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'"
+                                >2</span>
+                            </button>
+
+                            <!-- Roofing & Painting -->
                             <button
-                                @click="activeFilter = 'fireplaces'"
-                                class="flex-1 py-2.5 px-3 rounded-full text-xs md:text-sm font-black uppercase tracking-widest transition-all flex items-center justify-center whitespace-nowrap cursor-pointer"
-                                :class="activeFilter === 'fireplaces' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
-                            >Fireplaces</button>
-                            <button
-                                @click="activeFilter = 'software'"
-                                class="flex-1 py-2.5 px-3 rounded-full text-xs md:text-sm font-black uppercase tracking-widest transition-all flex items-center justify-center whitespace-nowrap cursor-pointer"
-                                :class="activeFilter === 'software' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
-                            >Custom Software</button>
+                                @click="activeFilter = 'trades'"
+                                class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border"
+                                :class="activeFilter === 'trades' 
+                                    ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30 scale-[1.02]' 
+                                    : 'bg-white text-slate-700 hover:bg-slate-200/60 border-slate-200/80'"
+                            >
+                                <Icon name="fa6-solid:paint-roller" class="w-4 h-4 shrink-0" />
+                                <span class="truncate">Roofing & Paint</span>
+                                <span 
+                                    class="text-[10px] px-2 py-0.5 rounded-full font-black ml-1 transition-colors"
+                                    :class="activeFilter === 'trades' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'"
+                                >2</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <!-- Project 1: Kitchens -->
+                    <!-- Grid of 6 Web Demos -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                        <!-- Demo 1: Heartland Kitchen & Bath -->
                         <div
-                            x-show="activeFilter === 'all' || activeFilter === 'kitchens'"
+                            x-show="activeFilter === 'all' || activeFilter === 'remodeling'"
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 scale-95"
                             x-transition:enter-end="opacity-100 scale-100"
-                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-shadow group flex flex-col relative"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
                         >
-                            <div
-                                class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
-                            >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
                                 <img
-                                    src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=700&auto=format&fit=crop"
-                                    alt="Kitchen design and remodeling website screenshot."
+                                    src="/imgs/heartland_kitchen.webp"
+                                    alt="Heartland Kitchen & Bath Web Demo"
                                     width="700"
                                     height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -359,32 +336,32 @@ import Icon from "../components/Icon.astro";
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
+                                    @click="modalImg = '/imgs/heartland_kitchen.webp'; modalTitle = 'Heartland Kitchen & Bath (Omaha Custom Remodeling)'; showModal = true"
                                 >
                                     <span
-                                        class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
-                                        >VIEW LIVE WEB <Icon name="fa6-solid:eye" /></span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
                                     >
                                 </div>
                             </div>
                             <div class="p-6 grow flex flex-col justify-between">
                                 <div>
-                                    <p class="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1">
-                                        Residential Remodeling • Portfolio Layout
-                                    </p>
-                                    <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">
-                                        Modern Design & Construction Showcase
+                                    <span class="text-blue-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        Omaha Custom Remodeling
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Heartland Kitchen & Bath
                                     </h3>
                                     <p class="text-slate-500 text-xs leading-relaxed mb-4">
-                                        A premium kitchen remodeling portfolio site designed with a focus on modern aesthetics & functionality.
+                                        Custom kitchen and bathroom remodeling showcase with photo comparison, lead booking system, and material galleries.
                                     </p>
                                 </div>
-                                <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
                                     <button
-                                        @click="modalImg = 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Modern Design & Construction Showcase'; showModal = true"
+                                        @click="modalImg = '/imgs/heartland_kitchen.webp'; modalTitle = 'Heartland Kitchen & Bath (Omaha Custom Remodeling)'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
                                     </button>
                                     <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
                                         <Icon name="fa6-solid:bolt" /> 100/100
@@ -393,20 +370,18 @@ import Icon from "../components/Icon.astro";
                             </div>
                         </div>
 
-                        <!-- Project 2: Bathrooms -->
+                        <!-- Demo 2: Prairie Edge Landscaping -->
                         <div
-                            x-show="activeFilter === 'all' || activeFilter === 'bathrooms'"
+                            x-show="activeFilter === 'all' || activeFilter === 'landscaping'"
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 scale-95"
                             x-transition:enter-end="opacity-100 scale-100"
-                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-shadow group flex flex-col relative"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
                         >
-                            <div
-                                class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
-                            >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
                                 <img
-                                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=700&auto=format&fit=crop"
-                                    alt="Luxury Countertop Installation Gallery"
+                                    src="/imgs/prairie_landscaping.webp"
+                                    alt="Prairie Edge Landscaping Web Demo"
                                     width="700"
                                     height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -414,32 +389,32 @@ import Icon from "../components/Icon.astro";
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
+                                    @click="modalImg = '/imgs/prairie_landscaping.webp'; modalTitle = 'Prairie Edge Landscaping (Outdoor Spaces & Decks)'; showModal = true"
                                 >
                                     <span
-                                        class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
-                                        >VIEW LIVE WEB <Icon name="fa6-solid:eye" /></span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
                                     >
                                 </div>
                             </div>
                             <div class="p-6 grow flex flex-col justify-between">
                                 <div>
-                                    <p class="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1">
-                                        Bathrooms & Countertops • Portfolio Layout
-                                    </p>
-                                    <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">
-                                        Lavish Lifestyles Project Gallery
+                                    <span class="text-emerald-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        Landscaping & Outdoor Living
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Prairie Edge Landscaping
                                     </h3>
                                     <p class="text-slate-500 text-xs leading-relaxed mb-4">
-                                        Showcasing premium material fabrication and installation.
+                                        Sculpting Omaha's landscape with architectural vision: custom-designed decks, patios, and masonry executed with precision.
                                     </p>
                                 </div>
-                                <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
                                     <button
-                                        @click="modalImg = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Lavish Lifestyles Project Gallery'; showModal = true"
+                                        @click="modalImg = '/imgs/prairie_landscaping.webp'; modalTitle = 'Prairie Edge Landscaping (Outdoor Spaces & Decks)'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
                                     </button>
                                     <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
                                         <Icon name="fa6-solid:bolt" /> 100/100
@@ -448,20 +423,18 @@ import Icon from "../components/Icon.astro";
                             </div>
                         </div>
 
-                        <!-- Project 3: Fireplaces -->
+                        <!-- Demo 3: Ironclad Roofing Co -->
                         <div
-                            x-show="activeFilter === 'all' || activeFilter === 'fireplaces'"
+                            x-show="activeFilter === 'all' || activeFilter === 'trades'"
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 scale-95"
                             x-transition:enter-end="opacity-100 scale-100"
-                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-shadow group flex flex-col relative"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
                         >
-                            <div
-                                class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
-                            >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
                                 <img
-                                    src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=700&auto=format&fit=crop"
-                                    alt="Premium Masonry and Fireplace Showcase"
+                                    src="/imgs/ironclad_roofing.webp"
+                                    alt="Ironclad Roofing Co Web Demo"
                                     width="700"
                                     height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -469,32 +442,32 @@ import Icon from "../components/Icon.astro";
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
+                                    @click="modalImg = '/imgs/ironclad_roofing.webp'; modalTitle = 'Ironclad Roofing Co (Premier Roofing Solutions)'; showModal = true"
                                 >
                                     <span
-                                        class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
-                                        >VIEW LIVE WEB <Icon name="fa6-solid:eye" /></span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
                                     >
                                 </div>
                             </div>
                             <div class="p-6 grow flex flex-col justify-between">
                                 <div>
-                                    <p class="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1">
-                                        Custom Masonry • Visual Showcase
-                                    </p>
-                                    <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">
-                                        Bespoke Hearth & Masonry Showcase
+                                    <span class="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        Roofing & Exterior Solutions
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Ironclad Roofing Co
                                     </h3>
                                     <p class="text-slate-500 text-xs leading-relaxed mb-4">
-                                        Show off your detailed masonry, stonework, and custom fireplace hearths to show prospects what you can build.
+                                        High-conversion roofing website featuring instant online estimate requests, warranty breakdown, and storm repair galleries.
                                     </p>
                                 </div>
-                                <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
                                     <button
-                                        @click="modalImg = 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Bespoke Hearth & Masonry Showcase'; showModal = true"
+                                        @click="modalImg = '/imgs/ironclad_roofing.webp'; modalTitle = 'Ironclad Roofing Co (Premier Roofing Solutions)'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
                                     </button>
                                     <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
                                         <Icon name="fa6-solid:bolt" /> 100/100
@@ -503,20 +476,18 @@ import Icon from "../components/Icon.astro";
                             </div>
                         </div>
 
-                        <!-- Project 4: Custom Software -->
+                        <!-- Demo 4: Brushstroke Painting Co -->
                         <div
-                            x-show="activeFilter === 'all' || activeFilter === 'software'"
+                            x-show="activeFilter === 'all' || activeFilter === 'trades'"
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 scale-95"
                             x-transition:enter-end="opacity-100 scale-100"
-                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-shadow group flex flex-col relative"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
                         >
-                            <div
-                                class="h-64 sm:h-72 bg-slate-50 overflow-hidden relative"
-                            >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
                                 <img
-                                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=700&auto=format&fit=crop"
-                                    alt="Contractor Workflow Software"
+                                    src="/imgs/brushstroke_painting.webp"
+                                    alt="Brushstroke Painting Co Web Demo"
                                     width="700"
                                     height="467"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -524,32 +495,138 @@ import Icon from "../components/Icon.astro";
                                 />
                                 <div
                                     class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                                    @click="modalImg = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
+                                    @click="modalImg = '/imgs/brushstroke_painting.webp'; modalTitle = 'Brushstroke Painting Co (Interior & Exterior Specialists)'; showModal = true"
                                 >
                                     <span
-                                        class="bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
-                                        >VIEW LIVE WEB <Icon name="fa6-solid:eye" /></span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
                                     >
                                 </div>
                             </div>
                             <div class="p-6 grow flex flex-col justify-between">
                                 <div>
-                                    <p class="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1">
-                                        Custom Software • Custom Build
-                                    </p>
-                                    <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">
-                                        Keago - Contractor Workflow Portal
+                                    <span class="text-indigo-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        Interior & Exterior Painting
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Brushstroke Painting Co
                                     </h3>
                                     <p class="text-slate-500 text-xs leading-relaxed mb-4">
-                                        Custom Workflow & Material Management System for Contractors.
+                                        Sleek, vibrant portfolio site for residential and commercial painting specialists with interactive color visualizer previews.
                                     </p>
                                 </div>
-                                <div class="flex justify-between items-center pt-4 border-t border-slate-50 mt-auto">
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
                                     <button
-                                        @click="modalImg = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop'; modalTitle = 'Keago - Contractor Workflow Portal'; showModal = true"
+                                        @click="modalImg = '/imgs/brushstroke_painting.webp'; modalTitle = 'Brushstroke Painting Co (Interior & Exterior Specialists)'; showModal = true"
                                         class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        VIEW LIVE WEB <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                    </button>
+                                    <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
+                                        <Icon name="fa6-solid:bolt" /> 100/100
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Demo 5: Pinnacle Design & Build Studio -->
+                        <div
+                            x-show="activeFilter === 'all' || activeFilter === 'landscaping'"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 scale-95"
+                            x-transition:enter-end="opacity-100 scale-100"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
+                        >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
+                                <img
+                                    src="/imgs/pinnacle_studio.webp"
+                                    alt="Pinnacle Design & Build Studio Web Demo"
+                                    width="700"
+                                    height="467"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                    loading="lazy"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                                    @click="modalImg = '/imgs/pinnacle_studio.webp'; modalTitle = 'Pinnacle Design & Build Studio (Architectural Outdoor Spaces)'; showModal = true"
+                                >
+                                    <span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
+                                    >
+                                </div>
+                            </div>
+                            <div class="p-6 grow flex flex-col justify-between">
+                                <div>
+                                    <span class="text-teal-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        Architectural Outdoor Spaces
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Pinnacle Design Studio
+                                    </h3>
+                                    <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                                        Outdoor spaces that transcend. Custom-designed decks, patios, and masonry executed with structural precision and aesthetic sophistication.
+                                    </p>
+                                </div>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
+                                    <button
+                                        @click="modalImg = '/imgs/pinnacle_studio.webp'; modalTitle = 'Pinnacle Design & Build Studio (Architectural Outdoor Spaces)'; showModal = true"
+                                        class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
+                                    </button>
+                                    <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
+                                        <Icon name="fa6-solid:bolt" /> 100/100
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Demo 6: Lavish Lifestyles -->
+                        <div
+                            x-show="activeFilter === 'all' || activeFilter === 'remodeling'"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 scale-95"
+                            x-transition:enter-end="opacity-100 scale-100"
+                            class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all group flex flex-col relative"
+                        >
+                            <div class="h-52 sm:h-56 bg-slate-100 overflow-hidden relative border-b border-slate-100">
+                                <img
+                                    src="/imgs/lavish_lifestyles.webp"
+                                    alt="Lavish Lifestyles Web Demo"
+                                    width="700"
+                                    height="467"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                    loading="lazy"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                                    @click="modalImg = '/imgs/lavish_lifestyles.webp'; modalTitle = 'Lavish Lifestyles (High-End Home Remodeling)'; showModal = true"
+                                >
+                                    <span
+                                        class="bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-full flex items-center gap-2"
+                                        >PREVIEW DEMO SITE <Icon name="fa6-solid:eye" /></span
+                                    >
+                                </div>
+                            </div>
+                            <div class="p-6 grow flex flex-col justify-between">
+                                <div>
+                                    <span class="text-purple-600 text-[10px] font-black uppercase tracking-widest mb-1 block">
+                                        High-End Home Remodeling
+                                    </span>
+                                    <h3 class="font-black text-slate-900 uppercase text-base mb-2 italic">
+                                        Lavish Lifestyles
+                                    </h3>
+                                    <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                                        Ultra-luxury home renovation portfolio site built to attract $100k+ high-ticket remodeling clients.
+                                    </p>
+                                </div>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
+                                    <button
+                                        @click="modalImg = '/imgs/lavish_lifestyles.webp'; modalTitle = 'Lavish Lifestyles (High-End Home Remodeling)'; showModal = true"
+                                        class="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        PREVIEW DEMO <Icon name="fa6-solid:chevron-right" class="w-2.5 h-2.5" />
                                     </button>
                                     <div class="text-emerald-600 font-bold text-xs flex items-center gap-1">
                                         <Icon name="fa6-solid:bolt" /> 100/100
@@ -565,165 +642,77 @@ import Icon from "../components/Icon.astro";
         <!-- SECCIÓN 3: WHY CHOOSE US & FEATURE COMPARISON (ID: "why-us") -->
         <section
             id="why-us"
-            class="scroll-mt-20 py-10 md:py-24 px-6 bg-white border-b border-slate-200"
+            class="scroll-mt-20 sm:scroll-mt-20 md:scroll-mt-24 pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-white border-b border-slate-200"
         >
             <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-14">
+                <div class="text-center mb-12 sm:mb-16 space-y-4">
                     <h2
-                        class="text-3xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900 mb-6"
+                        class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900"
                     >
-                        Why Choose Us?
+                        Why Premier Builders Choose <span class="text-blue-600">Chavez Websites</span>
                     </h2>
-                    <p
-                        class="text-slate-600 max-w-3xl mx-auto text-lg md:text-xl font-medium leading-relaxed"
-                    >
-                        We build ultra-fast websites that load instantly and turn local visitors into paying clients. Most agencies just sell bloated WordPress templates that load slowly and lose leads. We build clean sites that load instantly and help you secure contracts.
+                    <p class="text-slate-500 font-bold uppercase tracking-[0.2em] text-xs">
+                        Built for Speed, Trust, and High-Ticket Clients
                     </p>
                 </div>
 
-                <!-- 4 Business Benefits Grid -->
-                <div
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-16"
-                >
-                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:bg-slate-100/50 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4 border border-orange-100">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
+                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-xl mb-6">
                             <Icon name="fa6-solid:bolt" />
                         </div>
-                        <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">Ultra-Fast Loading</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Your site loads instantly so local homeowners don't click away to a competitor.</p>
+                        <h3 class="font-bold text-slate-900 uppercase text-lg mb-3">Ultra-Fast 100/100 Speed</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Slow websites lose high-paying clients. Our lightweight Astro technology guarantees sub-second loading speeds on mobile and desktop.
+                        </p>
                     </div>
 
-                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:bg-slate-100/50 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-4 border border-cyan-100">
-                            <Icon name="fa6-solid:mobile-screen-button" />
+                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                            <Icon name="fa6-solid:images" />
                         </div>
-                        <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">100% Mobile Optimized</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Built so prospects can tap to call or request a quote directly from their phones.</p>
+                        <h3 class="font-bold text-slate-900 uppercase text-lg mb-3">High-Ticket Galleries</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            We organize your project photos into crisp, mobile-optimized galleries that showcase the true craftsmanship of your work.
+                        </p>
                     </div>
 
-                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:bg-slate-100/50 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4 border border-blue-100">
-                            <Icon name="fa6-solid:map-location-dot" />
+                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                            <Icon name="fa6-solid:comments" />
                         </div>
-                        <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">Google Maps Ready</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Built-in local SEO and map integration so Omaha homeowners find you first on Google.</p>
-                    </div>
-
-                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:bg-slate-100/50 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-4 border border-purple-100">
-                            <Icon name="fa6-solid:certificate" />
-                        </div>
-                        <h3 class="font-bold text-slate-900 uppercase text-sm mb-2">100% Ownership</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">No monthly subscriptions or hosting lock-ins. You own the website and domain 100% forever.</p>
+                        <h3 class="font-bold text-slate-900 uppercase text-lg mb-3">Direct Social Funnels</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Connect visitors directly to your Facebook Messenger and Instagram DM so you can respond instantly to new project inquiries.
+                        </p>
                     </div>
                 </div>
-
-                <!-- Comparison Table -->
-                <div class="max-w-4xl mx-auto bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm mt-12">
-                    <!-- Header -->
-                    <div class="grid grid-cols-3 bg-slate-900 text-white font-black text-[10px] md:text-sm uppercase tracking-widest border-b border-slate-200">
-                        <div class="py-5 px-3 text-center flex items-center justify-center text-slate-400 border-r border-slate-800">
-                            Key Metric
-                        </div>
-                        <div class="py-5 px-3 text-center bg-blue-600 flex items-center justify-center gap-1.5 text-white border-r border-blue-500">
-                            <span>Chavez Websites</span>
-                            <Icon name="fa6-solid:bolt" class="text-yellow-400 w-3.5 h-3.5" />
-                        </div>
-                        <div class="py-5 px-3 text-center bg-slate-800 flex flex-col items-center justify-center text-slate-200">
-                            <span>Typical Agencies</span>
-                            <span class="text-[7px] md:text-[9px] text-slate-400 normal-case font-medium tracking-normal mt-0.5">(WordPress/Builders)</span>
-                        </div>
-                    </div>
-
-                    <!-- Row 1: Load Speed -->
-                    <div class="grid grid-cols-3 border-b border-slate-100 max-[415px]:text-[10px] text-xs md:text-base items-stretch hover:bg-slate-50 transition-colors">
-                        <div class="p-4 md:p-5 font-bold text-slate-700 bg-white flex items-center justify-center text-center border-r border-slate-100">
-                            Load Speed
-                        </div>
-                        <div class="p-4 md:p-5 text-blue-700 font-extrabold text-center bg-blue-55/10 flex flex-col md:flex-row items-center justify-center gap-2 border-r border-slate-105">
-                            <Icon name="fa6-solid:circle-check" class="text-emerald-500 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>Instant Load</span>
-                        </div>
-                        <div class="p-4 md:p-5 text-slate-500 text-center bg-slate-50/50 flex flex-col md:flex-row items-center justify-center gap-2">
-                            <Icon name="fa6-solid:circle-xmark" class="text-rose-400 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>Slow (Bloated)</span>
-                        </div>
-                    </div>
-
-                    <!-- Row 2: Security -->
-                    <div class="grid grid-cols-3 border-b border-slate-100 max-[415px]:text-[10px] text-xs md:text-base items-stretch hover:bg-slate-50 transition-colors">
-                        <div class="p-4 md:p-5 font-bold text-slate-700 bg-white flex items-center justify-center text-center border-r border-slate-100">
-                            Security
-                        </div>
-                        <div class="p-4 md:p-5 text-blue-700 font-extrabold text-center bg-blue-55/10 flex flex-col md:flex-row items-center justify-center gap-2 border-r border-slate-105">
-                            <Icon name="fa6-solid:circle-check" class="text-emerald-500 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>Cloudflare Shield</span>
-                        </div>
-                        <div class="p-4 md:p-5 text-slate-500 text-center bg-slate-50/50 flex flex-col md:flex-row items-center justify-center gap-2">
-                            <Icon name="fa6-solid:circle-xmark" class="text-rose-400 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>Vulnerable</span>
-                        </div>
-                    </div>
-
-                    <!-- Row 3: Monthly Cost -->
-                    <div class="grid grid-cols-3 border-b border-slate-100 max-[415px]:text-[10px] text-xs md:text-base items-stretch hover:bg-slate-50 transition-colors">
-                        <div class="p-4 md:p-5 font-bold text-slate-700 bg-white flex items-center justify-center text-center border-r border-slate-100">
-                            Monthly Cost
-                        </div>
-                        <div class="p-4 md:p-5 text-blue-700 font-extrabold text-center bg-blue-55/10 flex flex-col md:flex-row items-center justify-center gap-2 border-r border-slate-105">
-                            <Icon name="fa6-solid:circle-check" class="text-emerald-500 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>$0 (One-Time)*</span>
-                        </div>
-                        <div class="p-4 md:p-5 text-slate-500 text-center bg-slate-50/50 flex flex-col md:flex-row items-center justify-center gap-2">
-                            <Icon name="fa6-solid:circle-xmark" class="text-rose-400 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>$150 - $300 / mo</span>
-                        </div>
-                    </div>
-
-                    <!-- Row 4: Ownership -->
-                    <div class="grid grid-cols-3 max-[415px]:text-[10px] text-xs md:text-base items-stretch hover:bg-slate-50 transition-colors">
-                        <div class="p-4 md:p-5 font-bold text-slate-700 bg-white flex items-center justify-center text-center border-r border-slate-100">
-                            Ownership
-                        </div>
-                        <div class="p-4 md:p-5 text-blue-700 font-extrabold text-center bg-blue-55/10 flex flex-col md:flex-row items-center justify-center gap-2 border-r border-slate-105">
-                            <Icon name="fa6-solid:circle-check" class="text-emerald-500 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>100% Yours</span>
-                        </div>
-                        <div class="p-4 md:p-5 text-slate-500 text-center bg-slate-50/50 flex flex-col md:flex-row items-center justify-center gap-2">
-                            <Icon name="fa6-solid:circle-xmark" class="text-rose-400 w-4 h-4 md:w-5 md:h-5 shrink-0" />
-                            <span>Rent-only model</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <p class="text-[11px] text-slate-400 mt-4 text-center">
-*Includes 1 year of domain registration and cloud hosting for free. Ongoing renewal transparency applies as detailed in the FAQ.</p>
             </div>
         </section>
 
         <!-- SECCIÓN 4: WEBSITE PRICING PLANS & PACKAGES (ID: "plans") -->
         <section
             id="plans"
-            class="scroll-mt-20 py-10 md:py-24 px-6 bg-slate-50 border-b border-slate-200"
+            class="scroll-mt-20 sm:scroll-mt-20 md:scroll-mt-24 pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-slate-50 border-b border-slate-200"
         >
             <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-8 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
                     <h2
-                        class="text-3xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900 mb-6"
+                        class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900 mb-4"
                     >
                         Choose Your <span class="text-blue-600">Web Plan</span>
                     </h2>
                     <p
-                        class="text-slate-500 font-bold uppercase tracking-[0.2em] text-xs"
+                        class="text-slate-500 font-bold uppercase tracking-[0.2em] text-xs max-w-xl mx-auto"
                     >
-                        Choose a package that fits your goals
+                        Transparent Pricing • 50% Deposit to Start • 50% Balance on Completion
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 max-w-5xl mx-auto">
                     <!-- Starter Site -->
                     <div
-                        class="flex flex-col h-full bg-white rounded-[2.5rem] p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all group"
+                        class="flex flex-col h-full bg-white rounded-[2.5rem] p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all group"
                     >
                         <div class="mb-6 px-2">
                             <span
@@ -740,7 +729,7 @@ import Icon from "../components/Icon.astro";
                             class="w-full h-44 bg-slate-100 rounded-[1.8rem] mb-6 overflow-hidden relative shrink-0 border border-slate-100"
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=500&auto=format&fit=crop"
+                                src="/imgs/heartland_kitchen.webp"
                                 alt="Premium Kitchen Remodeling website preview"
                                 width="500"
                                 height="333"
@@ -786,7 +775,7 @@ import Icon from "../components/Icon.astro";
                                         <Icon
                                             name="fa6-solid:check"
                                             class="text-blue-600 mr-2"
-                                        />Direct Click-to-Call Buttons
+                                        />Direct Social Chat Integration
                                     </li>
                                     <li class="flex items-center">
                                         <Icon
@@ -821,7 +810,7 @@ import Icon from "../components/Icon.astro";
 
                     <!-- Business Site -->
                     <div
-                        class="flex flex-col h-full bg-white rounded-[2.5rem] p-6 border border-blue-100 shadow-md hover:shadow-lg transition-all group relative"
+                        class="flex flex-col h-full bg-white rounded-[2.5rem] p-6 border border-blue-200 shadow-md hover:shadow-lg transition-all group relative"
                     >
                         <div
                             class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[9px] font-black uppercase px-4 py-1 rounded-full tracking-widest"
@@ -843,7 +832,7 @@ import Icon from "../components/Icon.astro";
                             class="w-full h-44 bg-slate-100 rounded-[1.8rem] mb-6 overflow-hidden relative shrink-0 border border-slate-100"
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=500&auto=format&fit=crop"
+                                src="/imgs/lavish_lifestyles.webp"
                                 alt="Luxury Countertop Installation website preview"
                                 width="500"
                                 height="333"
@@ -895,7 +884,7 @@ import Icon from "../components/Icon.astro";
                                         <Icon
                                             name="fa6-solid:check"
                                             class="text-blue-600 mr-2"
-                                        />Professional Business Emails
+                                        />Professional Business Email Setup
                                     </li>
                                 </ul>
                             </div>
@@ -922,6 +911,16 @@ import Icon from "../components/Icon.astro";
                         </div>
                     </div>
                 </div>
+
+                <!-- Payment Structure Note -->
+                <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 text-center shadow-sm">
+                    <p class="text-xs font-black uppercase text-slate-800 tracking-wider mb-1">
+                        💳 Payment Terms: 50% Deposit Upfront • 50% Final Balance on Completion
+                    </p>
+                    <p class="text-[11px] text-slate-500 font-medium">
+                        Payments accepted via ACH Bank Transfer (0% fee) or Credit/Debit Card online payment link (+3% processing fee).
+                    </p>
+                </div>
             </div>
         </section>
 
@@ -934,14 +933,14 @@ import Icon from "../components/Icon.astro";
                         Custom Integrations & Advanced Features
                     </h3>
                     <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-                        Need to connect your website with Jobber, Housecall Pro, or online booking? We build custom integrations so you can manage bids and schedules without the tech headaches.
+                        Need to connect your website with Jobber, Housecall Pro, or social channels? We build custom integrations so you can manage bids and schedules without the tech headaches.
                     </p>
                 </div>
                 <a
                     href="#contact"
                     class="w-full lg:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-black text-xs uppercase tracking-widest text-center transition-all whitespace-nowrap shadow-lg shadow-blue-600/20"
                 >
-                    Contact Us for a Custom Quote
+                    Contact Us on Social Media
                 </a>
             </div>
         </section>
@@ -953,7 +952,7 @@ import Icon from "../components/Icon.astro";
             <div class="max-w-7xl mx-auto relative z-10">
                 <div class="text-center mb-12 md:mb-20">
                     <h2
-                        class="text-3xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900 mb-4"
+                        class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase italic text-slate-900 mb-4"
                     >
                         Frequently Asked Questions
                     </h2>
@@ -1043,7 +1042,7 @@ import Icon from "../components/Icon.astro";
                             <h3
                                 class="font-black text-slate-900 text-sm md:text-base uppercase tracking-tight flex-1"
                             >
-                                How does the 48-hour delivery work?
+                                How does delivery work?
                             </h3>
                             <div
                                 class="w-8 h-8 shrink-0 flex items-center justify-center text-slate-400 group-open:rotate-180 transition-transform duration-300"
@@ -1055,7 +1054,7 @@ import Icon from "../components/Icon.astro";
                             class="px-5 md:px-6 pb-6 pt-2 text-slate-600 text-xs md:text-sm leading-relaxed border-t border-slate-100 mt-2"
                         >
                             <p>
-                                Once you upload your logo, project photos, and business info to our shared folder, we will have your Starter Site live in 48 hours. We keep the process simple so you can start winning jobs right away.
+                                Once your 50% deposit is made and you upload your logo, project photos, and business info to our shared folder, we will have your Starter Site live in 48 hours. We keep the process simple so you can start winning jobs right away.
                             </p>
                         </div>
                     </details>
@@ -1074,7 +1073,7 @@ import Icon from "../components/Icon.astro";
                             <h3
                                 class="font-black text-slate-900 text-sm md:text-base uppercase tracking-tight flex-1"
                             >
-                                How do I pay? Do you provide invoices?
+                                How do payments work?
                             </h3>
                             <div
                                 class="w-8 h-8 shrink-0 flex items-center justify-center text-slate-400 group-open:rotate-180 transition-transform duration-300"
@@ -1086,7 +1085,7 @@ import Icon from "../components/Icon.astro";
                             class="px-5 md:px-6 pb-6 pt-2 text-slate-600 text-xs md:text-sm leading-relaxed border-t border-slate-100 mt-2"
                         >
                             <p>
-                                We accept all major credit cards and bank transfers through a secure invoice. You'll receive a detailed PDF receipt immediately for your business tax records.
+                                Payments are structured as <strong>50% deposit upfront</strong> to start development, and <strong>50% final balance</strong> upon completion. We accept ACH Bank Transfers (0% fee) and online Credit/Debit Card payments via payment link (+3% processing fee).
                             </p>
                         </div>
                     </details>
@@ -1094,106 +1093,59 @@ import Icon from "../components/Icon.astro";
             </div>
         </section>
 
-        <!-- SECCIÓN 7: CONTACT FORM (ID: "contact") -->
+        <!-- SECCIÓN 7: DIRECT SOCIAL CONTACT (ID: "contact") -->
         <section
             id="contact"
-            class="scroll-mt-20 py-16 md:py-24 px-6 bg-slate-50 border-b border-slate-200"
+            class="scroll-mt-20 sm:scroll-mt-20 md:scroll-mt-24 pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-slate-50 border-b border-slate-200"
         >
-            <div class="max-w-3xl mx-auto bg-white border border-slate-100 rounded-[3rem] p-8 md:p-12 shadow-xl shadow-slate-200/40 relative">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl md:text-4xl font-black uppercase italic tracking-tight text-slate-900">
-                        Get a Free Website Estimate
+            <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-[2.5rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-14 shadow-xl shadow-slate-200/40 relative">
+                <div class="text-center mb-8 sm:mb-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest mb-3 sm:mb-4">
+                        <Icon name="fa6-solid:comments" /> Instant Inquiry
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase italic tracking-tight text-slate-900">
+                        Get Your Free Estimate
                     </h2>
-                    <p class="text-slate-500 text-sm font-medium mt-2">
-                        Tell us about your business, and we'll show you how to turn your project photos into a high-ticket client funnel.
+                    <p class="text-slate-600 text-sm md:text-base font-medium mt-3 max-w-xl mx-auto">
+                        Connect with us directly on Facebook Messenger or Instagram to discuss your website project and get a custom estimate.
                     </p>
                 </div>
 
-                <form
-                    class="space-y-6"
-                    id="contact-form"
-                    action="javascript:void(0);"
-                    @submit="alert('Thank you! We have received your request and will contact you shortly.')"
-                >
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="flex flex-col gap-2">
-                            <label for="name" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Your Name</label>
-                            <input
-                                type="text"
-                                id="name"
-                                required
-                                placeholder="John Doe"
-                                class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
-                            />
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <label for="business-name" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Business Name</label>
-                            <input
-                                type="text"
-                                id="business-name"
-                                required
-                                placeholder="Chavez Contracting"
-                                class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
-                            />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="flex flex-col gap-2">
-                            <label for="phone" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Phone Number</label>
-                            <input
-                                type="tel"
-                                id="phone"
-                                required
-                                placeholder="(402) 555-0199"
-                                class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
-                            />
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <label for="email" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Email Address</label>
-                            <input
-                                type="email"
-                                id="email"
-                                required
-                                placeholder="john@example.com"
-                                class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
-                            />
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label for="trade" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Business Trade / Category</label>
-                        <select
-                            id="trade"
-                            required
-                            class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-blue-500"
-                        >
-                            <option value="">Select your trade...</option>
-                            <option value="residential">Residential Remodeling</option>
-                            <option value="countertop">Countertop Fabrication</option>
-                            <option value="material">Material Provider</option>
-                            <option value="commercial">Commercial Renovation</option>
-                        </select>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label for="urgency" class="text-[10px] font-black text-slate-500 uppercase tracking-wider">When do you need this website live?</label>
-                        <select id="urgency" required class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-blue-500">
-                            <option value="">Select urgency...</option>
-                            <option value="asap">As soon as possible</option>
-                            <option value="month">Within 30 days</option>
-                            <option value="exploring">Just exploring options</option>
-                        </select>
-                    </div>
-
-                    <p class="text-xs text-slate-500 text-center mb-2">We review requests and respond in less than 24 hours.</p>
-                    <button
-                        type="submit"
-                        class="w-full py-4 bg-blue-600 text-white rounded-xl font-black text-xs uppercase tracking-widest text-center hover:bg-blue-700 transition-all shadow-md shadow-blue-200 cursor-pointer"
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <!-- Facebook Messenger Button -->
+                    <a
+                        href="https://www.facebook.com/chavezwebsites"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex flex-col items-center text-center p-8 rounded-3xl bg-blue-600 text-white hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/30 group hover:-translate-y-1"
                     >
-                        REQUEST FREE QUOTE
-                    </button>
-                </form>
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            <Icon name="fa6-brands:facebook-messenger" class="w-8 h-8" />
+                        </div>
+                        <span class="font-black text-lg uppercase tracking-tight mb-1">Facebook Messenger</span>
+                        <span class="text-xs text-blue-100 font-medium">Fastest Response Time</span>
+                        <div class="mt-6 px-6 py-3 bg-white text-blue-600 font-black text-xs uppercase tracking-widest rounded-full shadow-sm">
+                            Message on Facebook
+                        </div>
+                    </a>
+
+                    <!-- Instagram DM Button -->
+                    <a
+                        href="https://www.instagram.com/chavezwebsites"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex flex-col items-center text-center p-8 rounded-3xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 text-white hover:opacity-95 transition-all duration-300 shadow-lg shadow-pink-600/20 group hover:-translate-y-1"
+                    >
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            <Icon name="fa6-brands:instagram" class="w-8 h-8" />
+                        </div>
+                        <span class="font-black text-lg uppercase tracking-tight mb-1">Instagram Direct</span>
+                        <span class="text-xs text-pink-100 font-medium">Send Us a DM</span>
+                        <div class="mt-6 px-6 py-3 bg-white text-pink-600 font-black text-xs uppercase tracking-widest rounded-full shadow-sm">
+                            Message on Instagram
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
 

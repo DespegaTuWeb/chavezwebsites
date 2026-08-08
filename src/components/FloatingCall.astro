@@ -8,10 +8,13 @@ import Icon from './Icon.astro';
     >
     </div>
 
+    <!-- Desktop Floating Widget -->
     <a
-        href="tel:+18005550199"
-        aria-label="Call Chavez Websites"
-        class="hidden md:flex relative items-center gap-3 bg-white border border-slate-200 px-3.5 py-2 rounded-full hover:border-blue-500/50 transition-all duration-300 shadow-xl"
+        href="https://www.facebook.com/chavezwebsites"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Chavez Websites on Facebook"
+        class="hidden md:flex relative items-center gap-3 bg-white border border-slate-200 px-4 py-2.5 rounded-full hover:border-blue-500/50 transition-all duration-300 shadow-xl hover:scale-105"
     >
         <div class="relative flex shrink-0">
             <div
@@ -19,29 +22,32 @@ import Icon from './Icon.astro';
             >
             </div>
             <div
-                class="w-9 h-9 bg-blue-50/10 text-blue-600 rounded-full flex items-center justify-center"
+                class="w-9 h-9 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-md shadow-blue-500/30"
             >
-                <Icon name="fa6-solid:phone" class="w-4 h-4" />
+                <Icon name="fa6-brands:facebook-messenger" class="w-4 h-4" />
             </div>
         </div>
 
         <div class="flex flex-col pr-1">
             <span
-                class="text-[9px] font-black text-blue-500 uppercase tracking-widest leading-none mb-1"
-                >Direct Line</span
+                class="text-[9px] font-black text-blue-600 uppercase tracking-widest leading-none mb-1"
+                >Online Now</span
             >
             <span
                 class="text-slate-900 font-bold text-xs tracking-tight leading-none"
-                >Call Us Now</span
+                >Message Us</span
             >
         </div>
     </a>
 
+    <!-- Mobile Floating Button -->
     <a
-        href="tel:+18005550199"
-        aria-label="Call Chavez Websites (mobile)"
+        href="https://www.facebook.com/chavezwebsites"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Chavez Websites on Facebook"
         class="flex md:hidden items-center justify-center bg-blue-600 border border-blue-500 p-3.5 rounded-full shadow-xl text-white hover:bg-blue-700 transition-colors"
     >
-        <Icon name="fa6-solid:phone" class="w-5 h-5" />
+        <Icon name="fa6-brands:facebook-messenger" class="w-5 h-5" />
     </a>
 </div>
